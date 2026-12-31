@@ -42,8 +42,11 @@ nav.pr{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-templ
 <style>
 .inicio{background:var(--creme)}.abertura{max-width:1240px;margin:auto;padding:clamp(20px,3vw,38px) max(16px,2vw) clamp(18px,2.4vw,30px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 56px;align-items:end}
 .abertura h1{font-size:clamp(34px,4.1vw,52px)}.abertura p{font-size:20px}.toque{font:500 21px/1.35 Fredoka,sans-serif;margin-top:10px}
-.quintal{position:relative;overflow:hidden;max-width:1600px;margin:auto;aspect-ratio:21/10;background:#d9e4d0}@media(min-width:1640px){.quintal,.quintal picture .f{border-radius:40px}}
+.quintal{position:relative;overflow:hidden;max-width:1600px;margin:auto;aspect-ratio:21/10;background:#d9e4d0}
 .quintal picture .f{position:absolute;inset:0;width:104%;max-width:none;height:100%;object-fit:cover;object-position:50% 100%}
+/* o céu começa no texto e desce até o desenho; o chão se desfaz no papel */
+.inicio{--ceu:#D9E5DF;overflow:clip}.abertura{position:relative;z-index:1}.abertura::before{content:"";position:absolute;z-index:-1;top:0;bottom:-1px;left:calc(50% - 50vw);width:100vw;background:linear-gradient(var(--creme),#f1f2e6 34%,var(--ceu))}
+.quintal{max-width:none;background:linear-gradient(var(--ceu) 45%,var(--creme) 80%)}.quintal picture .f{border-radius:0;-webkit-mask:linear-gradient(transparent,#0005 7%,#000b 14%,#000 22%,#000 88%,#000a 95%,transparent);mask:linear-gradient(transparent,#0005 7%,#000b 14%,#000 22%,#000 88%,#000a 95%,transparent)}
 .quem{all:unset;box-sizing:border-box;position:absolute;left:var(--x);top:var(--y);height:var(--h);transform:translate(-50%,-100%);cursor:pointer;z-index:var(--z)}
 .quem img{height:100%;width:auto;max-width:none}.quem span{position:absolute;left:50%;top:100%;transform:translate(-50%,-22%);background:#fffdf7;border:2px solid var(--noite);border-radius:20px;padding:3px 12px;font:500 16px/1.25 Fredoka,sans-serif;white-space:nowrap}
 .quem:hover span{background:#ffe9b3}.quem[aria-expanded=true]{z-index:20}.quem[aria-expanded=true] span{background:var(--noite);color:#fff}.quem:focus-visible{outline:4px solid #1c5a86;outline-offset:4px;border-radius:20px}
